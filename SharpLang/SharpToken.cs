@@ -14,7 +14,9 @@ namespace Soe.Build.SharpLang
     enum SharpToken : byte
     {
         Invalid = 0,
-
+        SingleLineComment,
+        MultiLineComment,
+        
         #region Reserved keywords
         Abstract,
         As,
@@ -95,6 +97,69 @@ namespace Soe.Build.SharpLang
         While,
         #endregion
         
+        #region Operators
+        Plus,
+        Minus,
+        Multiply,
+        Divide,
+        Modulo,
+        Increment,
+        Decrement,
+        Equality,
+        Inequality,
+        LessThan,
+        GreaterThan,
+        LessThanOrEqual,
+        GreaterThanOrEqual,
+        LogicalNot,
+        LogicalAnd,
+        LogicalOr,
+        BitwiseAnd,
+        BitwiseOr,
+        BitwiseXor,
+        BitwiseNot,
+        Assign,
+        AddAssign,
+        SubtractAssign,
+        MultiplyAssign,
+        DivideAssign,
+        ModuloAssign,
+        BitwiseAndAssign,
+        BitwiseOrAssign,
+        BitwiseXorAssign,
+        NullCoalescing,
+        NullCoalescingAssign,
+        Lambda,
+        PointerMember,
+        AliasQualifier,
+        Range,
+        #endregion
+        
+        #region Punctuators
+        BraceOpen,
+        BraceClose,
+        BracketOpen,
+        BracketClose,
+        AngleBracketOpen = LessThan,
+        AngleBracketClose = GreaterThan,
+        ParenthesisOpen,
+        ParenthesisClose,
+        Dot,
+        Comma,
+        Colon,
+        Semicolon,
+        QuestionMark,
+        #endregion
+        
+        #region Syntetic tokens
+        LeftShift,
+        LeftShiftAssign,
+        RightShift,
+        RightShiftAssign,
+        UnsignedRightShift,
+        UnsignedRightShiftAssign,
+        #endregion
+        
         #region Preprocessor directives
         Define,
         Undefine,
@@ -110,5 +175,7 @@ namespace Soe.Build.SharpLang
         Nullable,
         Pragma,
         #endregion
+        
+        Identifier,
     }
 }

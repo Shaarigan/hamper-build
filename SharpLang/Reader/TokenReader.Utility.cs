@@ -20,11 +20,11 @@ namespace Soe.Build.SharpLang
         /// Determines if a character is a valid identifier character to this tokenizer
         /// </summary>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static bool IsIdentifierChar(Char32 c)
+        public static bool IsIdentifierChar(Char32 c, bool includeNumerics = true)
         {
             return ((c >= Scripting.LowercaseLetter.Begin && c <= Scripting.LowercaseLetter.End) || 
                     (c >= Scripting.UppercaseLetter.Begin && c <= Scripting.UppercaseLetter.End) || 
-                    (c >= Scripting.Digit.Begin && c <= Scripting.Digit.End) || 
+                    (includeNumerics && c >= Scripting.Digit.Begin && c <= Scripting.Digit.End) || 
                      c == Scripting.Punctuation.LowLine);
         }
     }

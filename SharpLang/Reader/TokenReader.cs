@@ -6,6 +6,7 @@ using System.Text;
 using Soe.Collections.Embedded;
 using Soe.Parsing;
 using Soe.Pooling;
+using Soe.Unicode;
 
 namespace Soe.Build.SharpLang
 {
@@ -21,16 +22,6 @@ namespace Soe.Build.SharpLang
         where Source : struct, IStreamSource
     {
         private TextBuffer buffer;
-        
-        private TextRange match;
-        /// <summary>
-        /// The text range of current token
-        /// </summary>
-        public TextRange Match
-        {
-            [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            get { return match; }
-        }
 
         private EmbeddedList<string, PoolArray<string>> errors;
         /// <summary>
@@ -73,6 +64,62 @@ namespace Soe.Build.SharpLang
             errors.Dispose();
             StringBuilderPool.Shared.Return(buffer.Buffer);
             buffer = default;
+        }
+
+        /// <inheritdoc/>
+        protected override bool HandleLineBreak(Char32 current, out int length)
+        {
+            switch (current)
+            {
+                #region NEXT LINE (NEL)
+                case (UInt32)Scripting.LineBreak.NextLine:
+                #endregion
+                
+                #region LINE SEPARATOR (\u2028)
+                case (UInt32)Scripting.LineBreak.LineSeparator:
+                #endregion
+                
+                #region PARAGRAPH SEPARATOR (\u2029)
+                case (UInt32)Scripting.LineBreak.ParagraphSeparator:
+                #endregion
+                
+                #region LINE FEED (LF) \n
+                case (UInt32)Scripting.LineBreak.LineFeed:
+                {
+                    length = Slice;
+                    return true;
+                }
+                #endregion
+                
+                #region CARRIAGE RETURN (CR) \r
+                case (UInt32)Scripting.LineBreak.CarriageReturn:
+                {
+                    length = Slice;
+                    if (Fetch() == Scripting.LineBreak.LineFeed)
+                    {
+                        StreamBuffer[length] = Scripting.WhiteSpace.Space;
+                        length = Slice;
+                    }
+                    return true;
+                }
+                #endregion
+                
+                #region Anything else
+                default:
+                {
+                    length = 0;
+                    return false;
+                }
+                #endregion
+            }
+        }
+        
+        public new bool Read()
+        {
+            switch (base.Read())
+            {
+                default: return false;
+            }
         }
         
         #region ITextProvider Members
